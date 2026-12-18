@@ -1,0 +1,177 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Packing Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky progress header, then a masonry-like column flow of category cards */
+:root{
+  --bg:#eef2f5; --surface:#ffffff; --fg:#14212b; --muted:#5c6b77; --line:#d6dee5;
+  --accent:#1f6f8b; --accent-soft:#d9ecf2; --done:#2f8a5b;
+  --display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body:"Figtree", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171d; --surface:#17222a; --fg:#e4ecf1; --muted:#93a4b0; --line:#2a3944;
+  --accent:#5cb6d4; --accent-soft:#1c3440; --done:#5cc48e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171d; --surface:#17222a; --fg:#e4ecf1; --muted:#93a4b0; --line:#2a3944;
+  --accent:#5cb6d4; --accent-soft:#1c3440; --done:#5cc48e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45;padding:0 16px}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 48px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:16px 14px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font-family:var(--display);font-size:clamp(26px,5vw,36px);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.count{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500}
+.count b{color:var(--fg);font-size:20px}
+.bar{height:8px;background:var(--line);border-radius:99px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.status{margin:8px 0 0;font-size:13px;color:var(--muted)}
+input:disabled+.box{opacity:.5}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 12px;border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+button.warn{color:#b3412f}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.grid{columns:300px;column-gap:16px}
+section{break-inside:avoid;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px 10px;margin-bottom:16px}
+section.complete{border-color:var(--done)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+h2{font-family:var(--display);font-size:18px;margin:0}
+.sc{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+section.complete .sc{color:var(--done)}
+ul{list-style:none;margin:0;padding:0}
+li label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);cursor:pointer}
+li:first-child label{border-top:0}
+input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:20px;height:20px;border:2px solid var(--muted);border-radius:6px;margin-top:1px;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.box svg{width:12px;height:12px;opacity:0;stroke:var(--surface);fill:none;stroke-width:3}
+input:checked+.box{background:var(--done);border-color:var(--done)}
+input:checked+.box svg{opacity:1}
+input:checked~.t{color:var(--muted);text-decoration:line-through}
+.t{min-width:0}
+.hide-done li.on{display:none}
+.confirm{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="top">
+      <h1>Packing Checklist</h1>
+      <div class="count"><b id="done">0</b> / <span id="total">0</span> packed</div>
+    </div>
+    <div class="bar"><i id="fill"></i></div>
+    <p id="status" class="status"></p>
+    <div class="tools">
+      <button id="hide" aria-pressed="false">Hide packed</button>
+      <button id="reset" class="warn">Uncheck all</button>
+      <span id="confirm" class="confirm" hidden>Sure? <button id="yes" class="warn">Yes, uncheck</button><button id="no">Cancel</button></span>
+    </div>
+  </header>
+  <main class="grid" id="grid"></main>
+</div>
+
+<script>
+const DATA = {
+"👟 Footwear":["Waterproof winter shoes","Office/everyday shoes","Slippers/chappals","Extra white shoes"],
+"🧳 Luggage":["2 large checked bags","1 × 7 kg cabin bag","1 small personal bag","Laptop bag / laptop","File/document folder"],
+"👕 Clothes":["5 jeans","7 shirts","5 hoodies","6 trousers","3 warm lowers","10 underwear","2 pairs vests"],
+"🧥 Winter":["1 winter jacket","Winter cap","Ski/face covering","2 neck warmers","2 pairs gloves","10 pairs socks","3 thermal/warmers sets","Chest guard","Raincoat"],
+"🛏️ Bedding":["1 full-size bedsheet","1 single-size bedsheet","1 pillow","1 blanket","Vacuum compression bag","Vacuum pump"],
+"✈️ Flight / Personal":["2 towels","Small towel in cabin bag","Travel neck pillow","Passport","Passport cover","2 belts"],
+"🔌 Electronics":["4 tempered glasses","3 phone covers","USB-C cable","3 Micro-USB cables","2 Lightning cables","USB-to-Lightning cable","Phone charger","USB adapter","USB-C adapter","20,000 mAh power bank","Extension board","Universal travel adapter","2 AirTags","Smartwatch","Microphone","Laptop","Laptop glasses","2 sunglasses"],
+"💊 Medicines":["Gas/acidity medicine","Vomiting medicine","Pain medicine","Joint-pain medicine","Muscle-pain medicine","Cold medicine","Cough medicine","Fever medicine","3 Iodex","Vicks","Boroplus","Moov","ECH Guard / similar","Hajmola","Honey","Foot powder","Prescription","Medicine bills"],
+"🧴 Toiletries":["3 moisturizers","2+ creams","Body lotion","3 face washes","Soap","2 toothbrushes","Toothpaste","2 bottles oil","Razor","Nail cutter","Peel-off mask","INO/digestive product"],
+"🧵 Repair Kit":["Needle","Thread","Extra buttons","Safety pins","Shoe glue","Tape","Stapler","Stapler pins","Fevicol","Fevi Stick"],
+"📚 Stationery":["Notebook","Register","2 pens","Pencil","Eraser","Highlighter","Sticky notes"],
+"🧳 Miscellaneous":["Wallet","2 small containers","2 heating/warm pads","Passport/document file","Extra pin"],
+"🍳 Cooking":["3L pressure cooker","Tawa","Kadhai","Small scissors","Knife","Karchhi / ladle","Spoon"],
+"🍽️ Eating":["1 thali / plate","2 large bowls","2 small bowls/katoris","Water jug"],
+"🍜 Food":["Maggi","Ready-made pasta","Dry fruits","200g makhana","Garlic paste","Ghee","Sandha"],
+"🌶️ Spices":["Jeera","Mirchi","Dhaniya","Methi","Haldi","Garam masala","Hing"]
+};
+const KEY="packing-checked-v1";
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+let ticks=null, readOnly=false; // shared store, when available
+const statusEl=()=>document.getElementById("status");
+function setStatus(t){statusEl().textContent=t}
+async function writeTick(id,on){
+  if(!ticks){save();return}
+  try{ on ? await ticks.doc(id).set({checked:true}) : await ticks.doc(id).delete(); }
+  catch(e){ if(e&&e.code==="invalid_argument"){makeReadOnly()} else setStatus("Couldn't save. Check your connection.") }
+}
+function makeReadOnly(){
+  readOnly=true;
+  grid.querySelectorAll("input").forEach(c=>c.disabled=true);
+  document.getElementById("reset").hidden=true;
+  setStatus("View only. Ask the owner for Contributor access to tick items.");
+}
+const grid=document.getElementById("grid");
+const tick='<svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3"/></svg>';
+let total=0;
+Object.entries(DATA).forEach(([cat,items],ci)=>{
+  const s=document.createElement("section");
+  s.innerHTML=`<div class="sh"><h2></h2><span class="sc"></span></div><ul></ul>`;
+  s.querySelector("h2").textContent=cat;
+  const ul=s.querySelector("ul");
+  items.forEach((it,ii)=>{
+    const id=`c${ci}-${ii}`; total++;
+    const li=document.createElement("li");
+    li.innerHTML=`<label><input type="checkbox" id="${id}"><span class="box">${tick}</span><span class="t"></span></label>`;
+    li.querySelector(".t").textContent=it;
+    const cb=li.querySelector("input");
+    cb.checked=!!state[id]; li.classList.toggle("on",cb.checked);
+    cb.addEventListener("change",()=>{state[id]=cb.checked;li.classList.toggle("on",cb.checked);update();writeTick(id,cb.checked)});
+    ul.appendChild(li);
+  });
+  grid.appendChild(s);
+});
+document.getElementById("total").textContent=total;
+function update(){
+  let d=0;
+  grid.querySelectorAll("section").forEach(s=>{
+    const cbs=s.querySelectorAll("input"),n=[...cbs].filter(c=>c.checked).length;
+    d+=n; s.querySelector(".sc").textContent=`${n}/${cbs.length}`;
+    s.classList.toggle("complete",n===cbs.length);
+  });
+  document.getElementById("done").textContent=d;
+  document.getElementById("fill").style.width=(d/total*100)+"%";
+}
+update();
+const hide=document.getElementById("hide");
+hide.onclick=()=>{const on=hide.getAttribute("aria-pressed")!=="true";hide.setAttribute("aria-pressed",on);grid.classList.toggle("hide-done",on)};
+const reset=document.getElementById("reset"),conf=document.getElementById("confirm");
+reset.onclick=()=>{reset.hidden=true;conf.hidden=false};
+document.getElementById("no").onclick=()=>{reset.hidden=false;conf.hidden=true};
+document.getElementById("yes").onclick=async()=>{
+  const on=Object.keys(state).filter(k=>state[k]);
+  state={};grid.querySelectorAll("input").forEach(c=>{c.checked=false;c.closest("li").classList.remove("on")});
+  update();reset.hidden=false;conf.hidden=true;
+  if(!ticks){save();return}
+  for(const id of on){await writeTick(id,false)}
+};
+function applyShared(snap){
+  const next={};
+  snap.docs.forEach(d=>{if(d.exists&&d.data().checked)next[d.id]=true});
+  state=next;
+  grid.querySelectorAll("input").forEach(c=>{c.checked=!!state[c.id];c.closest("li").classList.toggle("on",c.checked)});
+  update();
+}
+(async()=>{
+  setStatus("Saved on this device only");
+  const db=window.claude?await window.claude.use("db"):null;
+  if(!db)return;
+  ticks=db.collection("ticks");
+  setStatus("Shared: ticks sync for everyone with the link");
+  ticks.onSnapshot(applyShared,()=>setStatus("Lost sync. Reload the page."));
+  const user=await window.claude.use("user");
+  const can=user?await user.can("data.write"):null;
+  if(can===false)makeReadOnly();
+})();
+</script>
+
+</body></html>
